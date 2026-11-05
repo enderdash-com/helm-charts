@@ -5,6 +5,49 @@ entries:
       artifacthub.io/category: monitoring-logging
       artifacthub.io/changes: |
         - kind: changed
+          description: Standardize the product branding as Enderdash.
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/images: |
+        - name: enderdash-agent
+          image: ghcr.io/enderdash-com/enderdash-agent:latest
+      artifacthub.io/links: |
+        - name: Website
+          url: https://enderdash.com
+        - name: Documentation
+          url: https://enderdash.com/docs
+        - name: Helm chart source
+          url: https://github.com/enderdash-com/helm-charts
+        - name: Deployment manifests
+          url: https://github.com/enderdash-com/deploy
+    apiVersion: v2
+    appVersion: latest
+    created: "2026-11-05T12:30:01.690908294Z"
+    description: Enderdash standalone agent for Kubernetes cluster management.
+    digest: 3b92c2d37b8131c5264f466223a291739bbe36b959d5fac4055a1a2d5f32d750
+    home: https://enderdash.com
+    icon: https://enderdash.com/logo.svg
+    keywords:
+    - enderdash
+    - minecraft
+    - kubernetes
+    - server-management
+    - observability
+    kubeVersion: '>=1.24.0-0'
+    maintainers:
+    - name: Enderdash
+      url: https://enderdash.com
+    name: enderdash-agent
+    sources:
+    - https://github.com/enderdash-com/helm-charts
+    - https://github.com/enderdash-com/deploy
+    type: application
+    urls:
+    - https://github.com/enderdash-com/helm-charts/releases/download/enderdash-agent-0.1.7/enderdash-agent-0.1.7.tgz
+    version: 0.1.7
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/changes: |
+        - kind: changed
           description: Grant full cluster permissions by default and keep read-only RBAC as an opt-in mode.
       artifacthub.io/containsSecurityUpdates: "false"
       artifacthub.io/images: |
@@ -229,4 +272,4 @@ entries:
     urls:
     - https://github.com/enderdash-com/helm-charts/releases/download/enderdash-agent-0.1.0/enderdash-agent-0.1.0.tgz
     version: 0.1.0
-generated: "2026-06-08T13:44:53.7914111Z"
+generated: "2026-11-05T12:30:01.690923547Z"
