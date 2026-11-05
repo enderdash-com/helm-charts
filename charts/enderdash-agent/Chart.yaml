@@ -1,8 +1,8 @@
 apiVersion: v2
 name: enderdash-agent
-description: EnderDash standalone agent for Kubernetes cluster management.
+description: Enderdash standalone agent for Kubernetes cluster management.
 type: application
-version: 0.1.6
+version: 0.1.7
 appVersion: "latest"
 kubeVersion: ">=1.24.0-0"
 home: https://enderdash.com
@@ -14,7 +14,7 @@ keywords:
   - server-management
   - observability
 maintainers:
-  - name: EnderDash
+  - name: Enderdash
     url: https://enderdash.com
 sources:
   - https://github.com/enderdash-com/helm-charts
@@ -36,4 +36,4 @@ annotations:
       url: https://github.com/enderdash-com/deploy
   artifacthub.io/changes: |
     - kind: changed
-      description: Grant full cluster permissions by default and keep read-only RBAC as an opt-in mode.
+      description: Standardize the product branding as Enderdash.

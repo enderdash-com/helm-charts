@@ -1,8 +1,8 @@
-# EnderDash Helm charts
+# Enderdash Helm charts
 
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/enderdash)](https://artifacthub.io/packages/search?repo=enderdash)
 
-Helm chart repository for EnderDash.
+Helm chart repository for Enderdash.
 
 ## Add the repository
 
@@ -36,11 +36,11 @@ helm list -n enderdash
 kubectl -n enderdash get pods -l app.kubernetes.io/name=enderdash-agent
 ```
 
-The default install grants EnderDash cluster-wide Kubernetes permissions so it
+The default install grants Enderdash cluster-wide Kubernetes permissions so it
 can manage workloads, exec sessions, port-forwards, debug containers, and YAML
 apply or delete operations.
 
-Use `--set rbac.mode=readonly` when you want to restrict EnderDash to inventory
+Use `--set rbac.mode=readonly` when you want to restrict Enderdash to inventory
 and log access.
 
 ## Releasing

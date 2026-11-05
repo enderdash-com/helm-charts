@@ -1,12 +1,12 @@
-# EnderDash Agent
+# Enderdash Agent
 
-Installs the EnderDash standalone agent in a Kubernetes cluster.
+Installs the Enderdash standalone agent in a Kubernetes cluster.
 
 ## Before you begin
 
 - Kubernetes 1.24 or newer
 - Helm 3
-- An agent key from the EnderDash server setup page
+- An agent key from the Enderdash server setup page
 
 ## Install
 
@@ -34,11 +34,11 @@ helm list -n enderdash
 kubectl -n enderdash get pods -l app.kubernetes.io/name=enderdash-agent
 ```
 
-The default install grants EnderDash cluster-wide Kubernetes permissions so it
+The default install grants Enderdash cluster-wide Kubernetes permissions so it
 can manage workloads, exec sessions, port-forwards, debug containers, and YAML
 apply or delete operations.
 
-Use `--set rbac.mode=readonly` when you want to restrict EnderDash to inventory
+Use `--set rbac.mode=readonly` when you want to restrict Enderdash to inventory
 and log access.
 
 ## Values
@@ -49,9 +49,9 @@ and log access.
 | `image.tag` | `latest` | Agent image tag. |
 | `image.pullPolicy` | `Always` | Kubernetes image pull policy. |
 | `imagePullSecrets` | `[]` | Image pull secrets for private registries. |
-| `agentKeySecret.name` | `enderdash-agent` | Secret containing the EnderDash agent key. |
+| `agentKeySecret.name` | `enderdash-agent` | Secret containing the Enderdash agent key. |
 | `agentKeySecret.key` | `agentKey` | Secret key that stores the agent key value. |
-| `rbac.mode` | `cluster-admin` | `cluster-admin` grants full cluster access. `readonly` restricts EnderDash to inventory and log access. |
+| `rbac.mode` | `cluster-admin` | `cluster-admin` grants full cluster access. `readonly` restricts Enderdash to inventory and log access. |
 | `podAnnotations` | `{}` | Extra annotations for the agent Pod. |
 | `podLabels` | `{}` | Extra labels for the agent Pod. |
 | `podSecurityContext` | See `values.yaml` | Pod security context. |
