@@ -26,7 +26,7 @@ Run the commands below from the repository root unless a command names another d
 bash scripts/check-charts.sh
 ```
 
-The script checks the schema, default permissions, the [pinned read-only example](examples/agent.yaml), the Secret reference, temporary storage, a persistent claim, and a previous agent image. It renders locally without changing a cluster.
+The script checks the schema, default permissions, the [pinned read-only example](examples/agent.yaml), the Secret reference, temporary storage, a persistent claim, and a previous agent image. It verifies that a fresh install leaves the namespace and Secret outside the release. Local rendering cannot exercise the namespace lookup on upgrade.
 
 For changes to an installation or upgrade, use a disposable cluster. Test both a namespace that you created and one managed by a previous release. Record the namespace and Secret UIDs, upgrade, roll back and check the UIDs again. After uninstalling the test release, verify that the intended data remains. Test Pod startup and fresh dashboard data separately.
 

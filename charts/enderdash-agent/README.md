@@ -10,7 +10,10 @@ Installs the Enderdash standalone agent in a Kubernetes cluster.
 
 ## Install
 
-Create the namespace and Secret:
+Create the namespace and Secret if they do not already exist. Keep the key
+out of the chart values. The user installing the chart needs permission to
+create the cluster role and binding. Read-only mode still grants the agent
+read access to Secrets across the cluster.
 
 ```bash
 kubectl create namespace enderdash
@@ -18,13 +21,13 @@ kubectl -n enderdash create secret generic enderdash-agent \
   --from-literal=agentKey='<agentKey>'
 ```
 
-Add the Helm repository and install the chart:
+Add the Helm repository and install the chart in read-only mode.
 
 ```bash
 helm repo add enderdash https://charts.enderdash.com
 helm repo update
 helm install enderdash-agent enderdash/enderdash-agent \
-  --namespace enderdash
+  --namespace enderdash --version 0.1.8 --set rbac.mode=readonly
 ```
 
 To check the deployment:
@@ -38,8 +41,19 @@ The default install grants Enderdash cluster-wide Kubernetes permissions so it
 can manage workloads, exec sessions, port-forwards, debug containers, and YAML
 apply or delete operations.
 
-Use `--set rbac.mode=readonly` when you want to restrict Enderdash to inventory
-and log access.
+## Upgrade a previous release
+
+Back up persistent data and record the working revision before upgrading.
+Keep the release name, namespace and ownership annotations intact. The Helm
+user needs permission to get the release namespace on upgrades.
+
+Chart 0.1.8 leaves the namespace outside new releases. If an older release
+already owns it, the chart keeps it in the manifest and adds
+`helm.sh/resource-policy: keep`. This preserves that namespace on uninstall.
+A rollback to 0.1.7 restores its old manifest. Upgrade again before uninstalling
+a release that owns its namespace.
+
+See the [upgrade and rollback commands](https://github.com/enderdash-com/helm-charts#change-the-agent-version-on-an-existing-release).
 
 ## Values
 

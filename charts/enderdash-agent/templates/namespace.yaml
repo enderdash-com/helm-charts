@@ -1,4 +1,16 @@
+{{- /* Dropping a namespace from a legacy release can delete everything in it. */ -}}
+{{- if .Release.IsUpgrade }}
+{{- with (lookup "v1" "Namespace" "" .Release.Namespace) }}
+{{- $annotations := default dict .metadata.annotations }}
+{{- $name := index $annotations "meta.helm.sh/release-name" }}
+{{- $namespace := index $annotations "meta.helm.sh/release-namespace" }}
+{{- if and (eq $name $.Release.Name) (eq $namespace $.Release.Namespace) }}
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: {{ .Release.Namespace }}
+  name: {{ $.Release.Namespace }}
+  annotations:
+    helm.sh/resource-policy: keep
+{{- end }}
+{{- end }}
+{{- end }}

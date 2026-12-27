@@ -14,7 +14,7 @@ helm search repo enderdash
 
 ## Choose a deployment
 
-For a new install with a pre-existing namespace, use the [Kustomize guide](https://github.com/enderdash-com/deploy#kubernetes-kustomize). Chart 0.1.7 tries to own the namespace that contains the agent Secret. Helm refuses to install it in a namespace that the release does not own. Do not delete the namespace or transfer its ownership to work around this error.
+For a new install, follow the [Helm installation guide](charts/enderdash-agent/README.md#install) or use [Kustomize](https://github.com/enderdash-com/deploy#kubernetes-kustomize). Choose one tool per installation. Chart 0.1.8 uses the namespace and Secret that you prepare. If 0.1.7 refused to install because the namespace already exists, keep both resources and retry with 0.1.8.
 
 The default chart grants cluster-wide administrative access. The [example values](examples/agent.yaml) select read-only access, which still permits reading Secrets across the cluster. Review those permissions before you deploy.
 
@@ -25,19 +25,19 @@ The chart version selects the templates. The image tag selects the agent. The de
 ```bash
 curl -fsSLo agent.yaml https://raw.githubusercontent.com/enderdash-com/helm-charts/main/examples/agent.yaml
 helm template enderdash-agent enderdash/enderdash-agent \
-  --namespace enderdash --version 0.1.7 -f agent.yaml
+  --namespace enderdash --version 0.1.8 -f agent.yaml
 ```
 
 The agent reads `agentKey` from the `enderdash-agent` Secret in its own namespace. Keep the key out of the values file. The default `emptyDir` storage does not survive Pod replacement. To use an existing claim, set `persistence.enabled` to `true` and set `persistence.existingClaim` to its name.
 
 ## Change the agent version on an existing release
 
-Check the installed chart version and record the last working revision. Back up persistent data before replacing the agent. This example keeps chart 0.1.7 and the existing permission and storage settings.
+Record the last working revision and back up persistent data. This example uses chart 0.1.8 with the existing permission and storage settings. The Helm user needs permission to get the release namespace. Keep its ownership annotations intact.
 
 ```bash
 helm history enderdash-agent -n enderdash
 helm upgrade enderdash-agent enderdash/enderdash-agent \
-  -n enderdash --version 0.1.7 --reuse-values --set-string image.tag=2.1.23 --wait
+  -n enderdash --version 0.1.8 --reuse-values --set-string image.tag=2.1.23 --wait
 kubectl -n enderdash get pods -l app.kubernetes.io/name=enderdash-agent
 ```
 
@@ -47,7 +47,9 @@ Check that the intended server is online in Enderdash and receives new data. If 
 helm rollback enderdash-agent 1 --namespace enderdash --wait
 ```
 
-A rollback restores the old image reference. If that reference was `latest`, select the last working tag explicitly with `helm upgrade`. Helm does not restore application data. Before uninstalling a legacy release, check whether it owns the namespace. Uninstalling that release can remove everything in the namespace.
+A rollback restores the old image reference. If that reference was `latest`, select the last working tag explicitly with `helm upgrade`. Helm does not restore application data.
+
+Chart 0.1.8 retains a namespace that the release already owns. A rollback to 0.1.7 restores the old manifest, which can delete the namespace and its contents on uninstall. Upgrade to 0.1.8 again before uninstalling a legacy release.
 
 ## Releasing
 

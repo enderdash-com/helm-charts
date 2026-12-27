@@ -14,6 +14,10 @@ render() {
 }
 check_deployment() {
   local manifest=$1 tag=$2 secret=$3 deployment
+  if [[ -n "$(yq -N -r 'select(.kind == "Namespace" or .kind == "Secret") | .kind' <<<"$manifest")" ]]; then
+    echo "A fresh installation must leave the namespace and agent Secret to the operator" >&2
+    return 1
+  fi
   deployment=$(yq -N 'select(.kind == "Deployment") | .spec.template.spec' <<<"$manifest")
   [[ "$(yq -r '.containers[] | select(.name == "agent") | .image' <<<"$deployment")" == "$image:$tag" ]]
   [[ "$(yq -r '.containers[].env[] | select(.name == "ENDERDASH_AGENT_KEY") | .valueFrom.secretKeyRef.name' <<<"$deployment")" == "$secret" ]]

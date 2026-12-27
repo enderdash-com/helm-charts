@@ -2,7 +2,7 @@ apiVersion: v2
 name: enderdash-agent
 description: Enderdash standalone agent for Kubernetes cluster management.
 type: application
-version: 0.1.7
+version: 0.1.8
 appVersion: "latest"
 kubeVersion: ">=1.24.0-0"
 home: https://enderdash.com
@@ -35,5 +35,5 @@ annotations:
     - name: Deployment manifests
       url: https://github.com/enderdash-com/deploy
   artifacthub.io/changes: |
-    - kind: changed
-      description: Standardize the product branding as Enderdash.
+    - kind: fixed
+      description: Install in an existing namespace and retain namespaces managed by older releases.
