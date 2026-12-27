@@ -1,0 +1,5 @@
+# This mode can read cluster-wide resources, including Secrets.
+image:
+  tag: "2.1.23"
+rbac:
+  mode: readonly

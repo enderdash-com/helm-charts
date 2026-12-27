@@ -12,10 +12,9 @@ Keep each change focused. Avoid unrelated formatting and dependency updates.
 
 ## Prepare a checkout
 
-Install Helm and a Kubernetes version supported by the chart. A cluster is only needed for runtime verification.
+Install Bash, Helm 3 and yq v4. You need a cluster only for runtime verification.
 
 Run the commands below from the repository root unless a command names another directory.
-On Windows, use `gradlew.bat` in place of `./gradlew` for Gradle commands.
 
 ## Repository layout
 
@@ -24,12 +23,12 @@ On Windows, use `gradlew.bat` in place of `./gradlew` for Gradle commands.
 ## Verify your change
 
 ```bash
-helm lint charts/enderdash-agent
-helm template enderdash-agent charts/enderdash-agent > /tmp/enderdash-chart.yaml
-helm template enderdash-agent charts/enderdash-agent --set rbac.mode=readonly > /tmp/enderdash-chart-readonly.yaml
+bash scripts/check-charts.sh
 ```
 
-Inspect both default and read-only RBAC output. Cover changed persistence, Secret references, resource settings, and image overrides. For runtime changes, use a disposable cluster and verify upgrades as well as fresh installs. Increase the chart version for chart changes. Change `appVersion` only when the packaged application version changes. Do not put an agent key in values files.
+The script checks the schema, default permissions, the [pinned read-only example](examples/agent.yaml), the Secret reference, temporary storage, a persistent claim, and a previous agent image. It renders locally without changing a cluster.
+
+For changes to an installation or upgrade, use a disposable cluster. Test both a namespace that you created and one managed by a previous release. Record the namespace and Secret UIDs, upgrade, roll back and check the UIDs again. After uninstalling the test release, verify that the intended data remains. Test Pod startup and fresh dashboard data separately.
 
 Run the relevant checks before review. State the command and result in the pull request.
 If a check cannot run, explain the missing dependency or service. Do not claim it passed.

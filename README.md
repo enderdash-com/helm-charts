@@ -12,36 +12,42 @@ helm repo update
 helm search repo enderdash
 ```
 
-## Install the agent
+## Choose a deployment
 
-Create the namespace and Secret:
+For a new install with a pre-existing namespace, use the [Kustomize guide](https://github.com/enderdash-com/deploy#kubernetes-kustomize). Chart 0.1.7 tries to own the namespace that contains the agent Secret. Helm refuses to install it in a namespace that the release does not own. Do not delete the namespace or transfer its ownership to work around this error.
+
+The default chart grants cluster-wide administrative access. The [example values](examples/agent.yaml) select read-only access, which still permits reading Secrets across the cluster. Review those permissions before you deploy.
+
+## Preview a pinned agent version
+
+The chart version selects the templates. The image tag selects the agent. The default tag is `latest`. Download the example into a new directory to preview agent 2.1.23.
 
 ```bash
-kubectl create namespace enderdash
-kubectl -n enderdash create secret generic enderdash-agent \
-  --from-literal=agentKey='<agentKey>'
+curl -fsSLo agent.yaml https://raw.githubusercontent.com/enderdash-com/helm-charts/main/examples/agent.yaml
+helm template enderdash-agent enderdash/enderdash-agent \
+  --namespace enderdash --version 0.1.7 -f agent.yaml
 ```
 
-Install the chart:
+The agent reads `agentKey` from the `enderdash-agent` Secret in its own namespace. Keep the key out of the values file. The default `emptyDir` storage does not survive Pod replacement. To use an existing claim, set `persistence.enabled` to `true` and set `persistence.existingClaim` to its name.
+
+## Change the agent version on an existing release
+
+Check the installed chart version and record the last working revision. Back up persistent data before replacing the agent. This example keeps chart 0.1.7 and the existing permission and storage settings.
 
 ```bash
-helm install enderdash-agent enderdash/enderdash-agent \
-  --namespace enderdash
-```
-
-To check the release:
-
-```bash
-helm list -n enderdash
+helm history enderdash-agent -n enderdash
+helm upgrade enderdash-agent enderdash/enderdash-agent \
+  -n enderdash --version 0.1.7 --reuse-values --set-string image.tag=2.1.23 --wait
 kubectl -n enderdash get pods -l app.kubernetes.io/name=enderdash-agent
 ```
 
-The default install grants Enderdash cluster-wide Kubernetes permissions so it
-can manage workloads, exec sessions, port-forwards, debug containers, and YAML
-apply or delete operations.
+Check that the intended server is online in Enderdash and receives new data. If the upgrade fails, replace `1` with the working revision number.
 
-Use `--set rbac.mode=readonly` when you want to restrict Enderdash to inventory
-and log access.
+```bash
+helm rollback enderdash-agent 1 --namespace enderdash --wait
+```
+
+A rollback restores the old image reference. If that reference was `latest`, select the last working tag explicitly with `helm upgrade`. Helm does not restore application data. Before uninstalling a legacy release, check whether it owns the namespace. Uninstalling that release can remove everything in the namespace.
 
 ## Releasing
 
