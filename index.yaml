@@ -4,6 +4,49 @@ entries:
   - annotations:
       artifacthub.io/category: monitoring-logging
       artifacthub.io/changes: |
+        - kind: fixed
+          description: Install in an existing namespace and retain namespaces managed by older releases.
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/images: |
+        - name: enderdash-agent
+          image: ghcr.io/enderdash-com/enderdash-agent:latest
+      artifacthub.io/links: |
+        - name: Website
+          url: https://enderdash.com
+        - name: Documentation
+          url: https://enderdash.com/docs
+        - name: Helm chart source
+          url: https://github.com/enderdash-com/helm-charts
+        - name: Deployment manifests
+          url: https://github.com/enderdash-com/deploy
+    apiVersion: v2
+    appVersion: latest
+    created: "2026-12-27T09:35:51.575927471Z"
+    description: Enderdash standalone agent for Kubernetes cluster management.
+    digest: 1abbde572a96bc78f8a4610f64aff6439406388356846493a3d1ba448cbdee5f
+    home: https://enderdash.com
+    icon: https://enderdash.com/logo.svg
+    keywords:
+    - enderdash
+    - minecraft
+    - kubernetes
+    - server-management
+    - observability
+    kubeVersion: '>=1.24.0-0'
+    maintainers:
+    - name: Enderdash
+      url: https://enderdash.com
+    name: enderdash-agent
+    sources:
+    - https://github.com/enderdash-com/helm-charts
+    - https://github.com/enderdash-com/deploy
+    type: application
+    urls:
+    - https://github.com/enderdash-com/helm-charts/releases/download/enderdash-agent-0.1.8/enderdash-agent-0.1.8.tgz
+    version: 0.1.8
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/changes: |
         - kind: changed
           description: Standardize the product branding as Enderdash.
       artifacthub.io/containsSecurityUpdates: "false"
@@ -272,4 +315,4 @@ entries:
     urls:
     - https://github.com/enderdash-com/helm-charts/releases/download/enderdash-agent-0.1.0/enderdash-agent-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-05T12:30:01.690923547Z"
+generated: "2026-12-27T09:35:51.575951087Z"
